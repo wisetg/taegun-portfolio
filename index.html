@@ -3,82 +3,176 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f4f0">
-  <meta name="description" content="박태건 — 게임 기획과 레벨 디자인, 소프트웨어 개발 포트폴리오.">
-  <title>TAEGUN PARK — Portfolio</title>
+  <meta name="theme-color" content="#f1f3f6">
+  <meta name="description" content="박태건 — 게임 기획자. 전투·레벨·시스템 기획과 스토리 포트폴리오.">
+  <title>박태건 — 게임 기획자 포트폴리오</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
-  <script defer src="project-data.js?v=9"></script>
-  <script defer src="image-config.js?v=9"></script>
-  <script defer src="app.js?v=9"></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script defer src="project-data.js?v=10"></script>
+  <script defer src="image-config.js?v=10"></script>
+  <script defer src="app.js?v=10"></script>
 </head>
 <body>
 <a class="skip-link" href="#works" data-t="skip">본문으로 이동</a>
 <header class="site-header" id="top">
   <div class="header-inner">
-    <a class="wordmark" href="#top" aria-label="Taegun Park, home">TAEGUN PARK<span class="wordmark-dot">.</span><small>DESIGN & DEVELOPMENT</small></a>
+    <a class="wordmark" href="#top" aria-label="Taegun Park, home"><span class="wordmark-name">Taegun Park</span><span class="wordmark-role" data-t="role">게임 기획자</span></a>
     <nav class="header-nav" aria-label="Primary navigation">
-      <a href="#works" data-t="navWorks">작업</a>
+      <a href="#works" data-t="navWorks">프로젝트</a>
       <a href="#about" data-t="navAbout">소개</a>
-      <a href="#records" data-t="navRecords">기록</a>
-      <a href="#contact" data-t="navContact">연락처</a>
+      <a href="#records" data-t="navRecords">수상과 기록</a>
+      <a href="#contact" data-t="navContact">연락</a>
     </nav>
     <div class="header-right">
-      <div class="language-switch" role="group" aria-label="언어 선택">
+      <div class="language-switch" role="group" aria-label="Language">
         <button type="button" data-lang="ko" aria-pressed="true">KR</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
         <button type="button" data-lang="ja" aria-pressed="false">JP</button>
       </div>
-      <button class="mobile-menu" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
+      <button class="mobile-menu" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
 </header>
+
 <main>
-  <section class="intro-section wrap" aria-labelledby="intro-heading">
-    <div class="intro-meta"><span class="indicator"></span><span data-t="eyebrow">GAME DESIGN / SOFTWARE DEVELOPMENT</span></div>
-    <div class="intro-grid">
-      <h1 id="intro-heading" data-th="hero">즐거움과 함께하는<br><em>다채로운 경험</em></h1>
-      <div class="intro-aside"><div class="aside-number">01 <span> / 05</span></div><p data-th="heroParagraph">영화를 통해 장면을 보는 법을 배웠고,<br>게임 제작에서 선택과 동선의 흐름을 고민했습니다.</p><div class="intro-byline">TAEGUN PARK <span>—</span> SEOUL, KOREA</div></div>
+  <section class="hero wrap" aria-labelledby="hero-heading">
+    <p class="hero-kicker"><span data-t="name">박태건</span><span class="hero-tagline">Ideas to Interesting Experiences.</span></p>
+    <h1 id="hero-heading" data-th="hero">즐거움과 함께하는<br>다채로운 경험</h1>
+    <div class="hero-body">
+      <p data-th="heroParagraph">영화를 통해 장면을 보는 법을 배웠고,<br>게임 제작에서 선택과 동선의 흐름을 고민했습니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn--solid" href="#works" data-t="ctaWorks">프로젝트 보기</a>
+        <a class="btn" href="mailto:ptg0418@gmail.com" data-t="ctaMail">이메일 보내기</a>
+      </div>
     </div>
+    <figure class="route" aria-labelledby="route-caption">
+      <figcaption id="route-caption" data-t="routeCaption">지금까지의 동선 — 프로젝트를 시작한 순서입니다. 선택하면 자세히 볼 수 있습니다.</figcaption>
+      <div class="route-stage" id="route">
+        <svg class="route-line" aria-hidden="true"><path id="routePath"/></svg>
+        <ol class="route-nodes" id="routeNodes"></ol>
+      </div>
+    </figure>
   </section>
 
-  <section class="works-section wrap" id="works" aria-labelledby="works-heading">
-    <div class="section-heading"><div><span class="micro" data-t="worksLabel">01 — SELECTED WORK</span><h2 id="works-heading" data-t="worksTitle">포트폴리오</h2></div></div>
+  <section class="works wrap" id="works" aria-labelledby="works-heading">
+    <header class="section-head">
+      <h2 id="works-heading" data-t="worksTitle">프로젝트</h2>
+      <p data-t="worksNote">게임 기획 작업을 먼저, 개발·연구 작업을 뒤에 두었습니다.</p>
+    </header>
     <div class="work-list" id="workList" aria-live="polite"></div>
-    <noscript><p>이 페이지의 프로젝트 상세 내용은 JavaScript가 활성화된 브라우저에서 볼 수 있습니다.</p></noscript>
+    <noscript><p>프로젝트 상세 내용은 JavaScript가 활성화된 브라우저에서 볼 수 있습니다.</p></noscript>
   </section>
 
-  <section class="about-section" id="about" aria-labelledby="about-heading"><div class="wrap about-grid">
-    <div class="section-heading compact"><div><span class="micro" data-t="aboutLabel">02 — ABOUT</span><h2 id="about-heading" data-t="aboutTitle">소개</h2></div></div>
-    <div class="about-content"><p class="about-statement" data-th="aboutStatement">즐거움을 쫓고,<br><em>경험으로 이해합니다.</em></p><p data-t="aboutP1">영화를 좋아하여 영화관점의 구도와 이야기의 흐름을 연구하였습니다. 또한 실제 게임을 제작하면서 이야기가 공간과 규칙, 플레이어의 선택을 통해 전달될 수 있다는 점을 배웠습니다.</p><p data-t="aboutP2">6인 팀에서 스토리와 레벨 디자인을 맡아 게임을 완성했고, 개인 개발에서는 데이터 분석부터 웹 서비스 배포까지 경험했습니다. 기획 의도를 구현 가능한 형태로 정리하고 서로 다른 직군의 생각을 연결하는 일을 중요하게 생각합니다.</p><div class="about-facts"><div><span data-t="factSchool">학력</span><strong data-t="school">한국항공대학교 소프트웨어학과</strong><small data-t="schoolDate">2021.03 — 2027.02 졸업 예정</small></div><div><span data-t="factService">병역</span><strong data-t="service">대한민국 육군 제25사단</strong><small data-t="serviceDate">2023.05 — 2024.11, 만기 전역</small></div><div><span data-t="factFocus">관심 분야</span><strong data-t="focus">스토리텔링 / 레벨 디자인 / 시스템 / 데이터</strong><small data-t="focusSub">게임과 소프트웨어를 함께 공부하고 있습니다.</small></div></div></div>
-  </div></section>
-
-  <section class="records-section wrap" id="records" aria-labelledby="records-heading"><div class="section-heading"><div><span class="micro" data-t="recordsLabel">03 — RECORDS</span><h2 id="records-heading" data-t="recordsTitle">경험과 기록</h2></div></div>
-    <div class="records-grid">
-      <div class="record-group"><h3 data-t="highlightTitle">주요 활동</h3>
-        <article class="record-row"><time>2025.12</time><div><strong data-t="awardTitle">제4회 한국항공대학교 테트리스 게임톤 — 최우수상</strong><p data-t="awardDesc">6인 팀 프로젝트 Titanomachia / 게임 기획 및 레벨 디자인</p><button class="quiet-link" type="button" id="showAward" data-t="viewAward">상장 확인 ↗</button></div></article>
-        <article class="record-row"><time>2026.08</time><div><strong>Design of Open-Ended Biosignal Synchrony Art</strong><p data-t="paperDesc">IICCC 2026 학술대회 논문 등록 / 공동저자</p></div></article>
-        <article class="record-row"><time>2026.10</time><div><strong data-t="cloudActivity">SoftBank Cloud Hackathon</strong><p data-t="cloudDesc">관리형 클라우드 배포 서비스 기획 / 백엔드 개발 참여</p></div></article>
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="about-heading" data-t="aboutTitle">소개</h2>
+      </header>
+      <div class="about-grid">
+        <p class="about-statement" data-th="aboutStatement">즐거움을 쫓고,<br>경험으로 이해합니다.</p>
+        <div class="about-copy">
+          <p data-t="aboutP1"></p>
+          <p data-t="aboutP2"></p>
+        </div>
       </div>
-      <div class="record-group"><h3 data-t="credentialsTitle">자격 / 어학</h3>
-        <article class="record-row"><time>2021.05</time><div><strong data-t="license">자동차운전면허 2종 보통</strong></div></article>
-        <article class="record-row"><time>2022.02</time><div><strong>TOEIC 875</strong></div></article>
-        <article class="record-row"><time>2023.02</time><div><strong>COS Pro Level 2 (Python)</strong><p data-t="cosNote">YBM / 취득</p></div></article>
-        <article class="record-row"><time>2024.10</time><div><strong>OPIc IH</strong></div></article>
+
+      <div class="about-columns">
+        <section class="skill-group" aria-labelledby="skills-heading">
+          <h3 id="skills-heading" data-t="skillsTitle">할 수 있는 일</h3>
+          <dl class="skills">
+            <div><dt data-t="skillDesign">게임 기획</dt><dd data-t="skillDesignList">전투 / 시스템 기획, 레벨 디자인, 시나리오, 개발계획서(GDD)</dd></div>
+            <div><dt data-t="skillData">데이터 / 툴</dt><dd>Python, SQL, Excel, Unity (C#), Aseprite, Figma</dd></div>
+            <div><dt data-t="skillDev">개발</dt><dd>JavaScript, Electron, FastAPI, AWS</dd></div>
+          </dl>
+        </section>
+        <section class="skill-group" aria-labelledby="facts-heading">
+          <h3 id="facts-heading" data-t="factsTitle">기본 정보</h3>
+          <dl class="skills">
+            <div><dt data-t="factSchool">학력</dt><dd><span data-t="school">한국항공대학교 소프트웨어학과</span><small data-t="schoolDate">2021.03 — 2027.02 졸업 예정</small></dd></div>
+            <div><dt data-t="factService">병역</dt><dd><span data-t="service">육군 병장 만기 전역</span><small>2023.05 — 2024.11</small></dd></div>
+            <div><dt data-t="factLang">어학</dt><dd><span data-t="langList">한국어 모국어 / 영어 OPIc IH / 일본어 회화 중급</span></dd></div>
+          </dl>
+        </section>
       </div>
     </div>
   </section>
 
-  <section class="contact-section" id="contact" aria-labelledby="contact-heading"><div class="wrap contact-inner">
-    <div><span class="micro" data-t="contactLabel">04 — CONTACT</span><h2 id="contact-heading" data-th="contactHeading">새로운 이야기를<br><em>함께 만들어 보고 싶습니다.</em></h2><p data-t="contactDesc">게임 기획, 개발, 협업 제안에 열려 있습니다.</p></div>
-    <div class="contact-info"><div class="contact-text" data-t="contactSmall">연락은 아래 채널로 부탁드립니다.</div><a class="contact-mail" href="mailto:ptg0418@gmail.com">ptg0418@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-external"><a href="https://github.com/wisetg" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/taegun-park-666827398" target="_blank" rel="noopener noreferrer">LINKEDIN <span aria-hidden="true">↗</span></a></div></div>
-  </div></section>
-</main>
-<footer class="site-footer"><div class="wrap"><span>© 2026 TAEGUN PARK</span><span data-t="footerNote">게임 기획 / 소프트웨어 개발</span></div></footer>
+  <section class="records wrap" id="records" aria-labelledby="records-heading">
+    <header class="section-head">
+      <h2 id="records-heading" data-t="recordsTitle">수상과 기록</h2>
+    </header>
+    <div class="records-grid">
+      <div class="record-group">
+        <h3 data-t="awardsTitle">수상 · 논문 · 활동</h3>
+        <ol class="record-list">
+          <li><time>2026.11</time><div><strong data-t="cdcTitle">IAAI 캡스톤디자인 경진대회(CDC) 은상</strong><p data-t="cdcDesc">인간과 AI가 함께 꾸는 꿈 (Open-Ended AI Art) / 시각화 담당</p></div></li>
+          <li><time>2026.10</time><div><strong data-t="cloudActivity">SoftBank Cloud Hackathon</strong><p data-t="cloudDesc">Paved Clouds / 5인 팀, 백엔드·배포 정책 설계</p></div></li>
+          <li><time>2026.08</time><div><strong>Design of Open-Ended Biosignal Synchrony Art</strong><p data-t="paperDesc">IICCC 2026 학술대회 논문 / 공동저자</p></div></li>
+          <li><time>2025.12</time><div><strong data-t="awardTitle">제4회 한국항공대학교 테트리스 게임톤 최우수상</strong><p data-t="awardDesc">Titanomachia / 6인 팀, 기획·연출·레벨디자인 총괄</p><button class="text-link" type="button" id="showAward" data-t="viewAward">상장 보기</button></div></li>
+        </ol>
+      </div>
+      <div class="record-group">
+        <h3 data-t="credentialsTitle">자격 · 교육 · 어학</h3>
+        <ol class="record-list">
+          <li><time>2026.11</time><div><strong>Game Design: Art and Concepts</strong><p data-t="calartsDesc">CalArts / Coursera 수료</p></div></li>
+          <li><time data-t="sqldDate">취득</time><div><strong>SQLD</strong><p data-t="sqldDesc">SQL 개발자</p></div></li>
+          <li><time>2024.10</time><div><strong>OPIc IH</strong></div></li>
+          <li><time>2023.02</time><div><strong>COS Pro 2급 (Python)</strong><p data-t="cosNote">YBM</p></div></li>
+          <li><time>2022.02</time><div><strong>TOEIC 875</strong></div></li>
+          <li><time>2021.05</time><div><strong data-t="license">자동차운전면허 2종 보통</strong></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
-<div class="overlay" id="projectOverlay" hidden><div class="overlay-scrim" data-close="project"></div><section class="project-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="panel-bar"><span data-t="caseStudy">PROJECT NOTES</span><button type="button" id="closeProject" class="close-button" aria-label="Close project">×</button></div><div class="panel-scroll"><div id="detailImage"></div><div class="panel-content"><p class="micro" id="detailMeta"></p><h2 id="detailTitle"></h2><p class="detail-lead" id="detailLead"></p><div class="panel-block"><h3 data-t="detailRoleLabel">담당 역할</h3><p id="detailRole"></p></div><div class="panel-block"><h3 data-t="detailTasksLabel">작업 내용</h3><ul id="detailTasks"></ul></div><div class="panel-block" id="detailInsights"></div><div class="panel-block"><h3 data-t="detailStackLabel">사용 기술</h3><div class="tags" id="detailTags"></div></div><div class="panel-external" id="detailLinks"></div></div></div></section></div>
-<div class="overlay" id="awardOverlay" hidden><div class="overlay-scrim" data-close="award"></div><section class="award-panel" role="dialog" aria-modal="true" aria-label="Award image"><div class="panel-bar"><span data-t="awardDoc">AWARD / 2025.12</span><button type="button" class="close-button" id="closeAward" aria-label="Close award">×</button></div><img src="assets/tetris-award.jpg" alt="2025 한국항공대학교 테트리스 게임톤 최우수상 상장" loading="lazy"></section></div>
-</body></html>
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="wrap contact-inner">
+      <div>
+        <h2 id="contact-heading" data-th="contactHeading">새로운 이야기를<br>함께 만들어 보고 싶습니다.</h2>
+        <p data-t="contactDesc">게임 기획, 개발, 협업 제안에 열려 있습니다.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-mail" href="mailto:ptg0418@gmail.com">ptg0418@gmail.com</a>
+        <ul>
+          <li><a href="https://github.com/wisetg" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/taegun-park-666827398" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Taegun Park</span><span data-t="footerNote">서울에서 게임을 기획합니다.</span></div></footer>
+
+<div class="overlay" id="projectOverlay" hidden>
+  <div class="overlay-scrim" data-close="project"></div>
+  <section class="project-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="panel-bar"><span id="detailMeta"></span><button type="button" id="closeProject" class="close-button" data-t-aria="close" aria-label="닫기">×</button></div>
+    <div class="panel-scroll">
+      <div id="detailImage"></div>
+      <div class="panel-content">
+        <p class="detail-sub" id="detailSub"></p>
+        <h2 id="detailTitle"></h2>
+        <p class="detail-lead" id="detailLead"></p>
+        <div class="panel-block"><h3 data-t="detailRoleLabel">담당 역할</h3><p id="detailRole"></p></div>
+        <div class="panel-block"><h3 data-t="detailTasksLabel">작업 내용</h3><ul id="detailTasks"></ul></div>
+        <div class="panel-block" id="detailInsights"></div>
+        <div class="panel-block"><h3 data-t="detailStackLabel">사용 기술</h3><div class="tags" id="detailTags"></div></div>
+        <div class="panel-external" id="detailLinks"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="overlay overlay--center" id="awardOverlay" hidden>
+  <div class="overlay-scrim" data-close="award"></div>
+  <section class="award-panel" role="dialog" aria-modal="true" aria-labelledby="awardHeading">
+    <div class="panel-bar"><span id="awardHeading" data-t="awardDoc">테트리스 게임톤 최우수상 상장</span><button type="button" class="close-button" id="closeAward" data-t-aria="close" aria-label="닫기">×</button></div>
+    <img src="assets/tetris-award.jpg" alt="2025 한국항공대학교 테트리스 게임톤 최우수상 상장" loading="lazy">
+  </section>
+</div>
+</body>
+</html>
