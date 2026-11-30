@@ -18,13 +18,13 @@ function renderProject() {
  head.innerHTML = `
   <p class="p-crumb"><a class="link" href="index.html#${GAME_SET.has(p.id) ? 'work' : 'dev'}">${esc(Lang.t('pAll'))}</a></p>
   <div class="grid grid--top">
-   <div class="span-7 stack-6">
+   <div class="span-9 stack-6">
     <p class="muted p-genre">${esc(genreOf(p))}</p>
     <h1 class="p-title">${esc(p.title)}</h1>
-    <p class="t-lead measure p-lead">${esc(c.lead)}</p>
+    <p class="t-lead p-lead">${sentHTML(c.lead)}</p>
     ${links ? `<div class="btn-row">${links}</div>` : ''}
    </div>
-   <dl class="p-facts span-4 start-9">
+   <dl class="p-facts span-3 start-10">
     <div><dt>${esc(Lang.t('pRole'))}</dt><dd>${esc(roleOf(p))}</dd></div>
     <div><dt>${esc(Lang.t('pPeriod'))}</dt><dd>${esc(period(p))}</dd></div>
     <div><dt>${esc(Lang.t('pStatus'))}</dt><dd>${esc(local(p.status))}</dd></div>
@@ -41,12 +41,12 @@ function renderProject() {
  body.innerHTML = `
   <section class="p-block">
    <h2 class="p-block__title">${esc(Lang.t('pTasks'))}</h2>
-   <p class="p-role">${esc(c.role)}</p>
-   <ol class="p-tasks">${c.tasks.map(t => `<li><p>${esc(t)}</p></li>`).join('')}</ol>
+   <p class="p-role">${sentHTML(c.role)}</p>
+   <ol class="p-tasks">${c.tasks.map(t => `<li><p>${sentHTML(t)}</p></li>`).join('')}</ol>
   </section>
   <section class="p-block">
    <h2 class="p-block__title">${esc(Lang.t('pDecisions'))}</h2>
-   <div class="grid p-cards">${c.insights.map(([h, t]) => `<article class="card span-4"><h3>${esc(h)}</h3><p>${esc(t)}</p></article>`).join('')}</div>
+   <div class="grid p-cards">${c.insights.map(([h, t]) => `<article class="card span-4"><h3>${esc(h)}</h3><p>${sentHTML(t)}</p></article>`).join('')}</div>
   </section>
   ${video ? `<section class="p-block"><h2 class="p-block__title">${esc(Lang.t('pClip'))}</h2><div class="p-video"><video controls muted playsinline preload="none" poster="${esc(video.poster)}" aria-label="${esc(local(video.alt))}"><source src="${esc(video.src)}" type="video/mp4"></video></div></section>` : ''}
   ${gallery.length ? `<section class="p-block"><h2 class="p-block__title">${esc(Lang.t('pScreens'))}</h2><div class="p-gallery">${gallery.map(g => `<a class="zoom" href="${esc(g.src)}"><img src="${esc(g.src)}" alt="${esc(local(g.alt))}" loading="lazy"></a>`).join('')}</div></section>` : ''}

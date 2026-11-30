@@ -10,9 +10,9 @@ const I18N = {
   fFocus:'게임 기획', fFocusV:'전투, 레벨, 시스템, 시나리오', fSecond:'소프트웨어 개발', fSecondV:'JavaScript, Python, FastAPI, AWS',
   fEdu:'학력', fEduV:'한국항공대학교 소프트웨어학과 (2027년 2월 졸업 예정)', fAward:'최근 수상', fAwardV:'IAAI 캡스톤디자인 경진대회 은상 (2026)', workTitle:'게임 기획 작업', workSub:'전투와 레벨부터 스토리까지, 기획을 이끈 게임 세 편입니다.', readCase:'프로젝트 자세히 보기', devTitle:'소프트웨어 개발', devSub:'웹 서비스, 클라우드 배포, 생성 예술 작업을 팀 또는 개인으로 진행했습니다.',
   aboutTitle:'소개',
-  aboutLead:'영화를 보며 장면을 읽는 법을 배웠고, 게임을 만들면서 선택과 흐름을 고민하게 되었습니다.',
+  aboutLead:'영화를 보며 장면을 읽는 법을 배웠습니다. 게임을 만들면서는 선택과 흐름을 고민하게 되었습니다.',
   aboutText:'떠오르는 아이디어는 바로 메모하고 노션에 정리합니다. 그다음 플레이어가 직접 해 볼 수 있는 설계로 다듬습니다.',
-  aboutText2:'팀 프로젝트에서는 스토리, 레벨, 전투 기획을 총괄했고, 팀원 사이에 의견이 갈릴 때 조율하는 역할을 맡았습니다.',
+  aboutText2:'팀 프로젝트에서는 스토리, 레벨, 전투 기획을 총괄했습니다. 팀원 사이에 의견이 갈릴 때는 조율하는 역할을 맡았습니다.',
   bgDesign:'게임 기획', bgDesignV:'전투·시스템 기획, 레벨 디자인, 시나리오, 개발계획서(GDD)', bgTools:'데이터와 툴', bgDev:'개발',
   bgEdu:'학력', bgEduV:'한국항공대학교 소프트웨어학과, 2021년 3월 입학, 2027년 2월 졸업 예정', bgService:'병역', bgServiceV:'육군 병장 만기 전역 (2023년 5월 ~ 2024년 11월)', bgLang:'어학', bgLangV:'한국어(모국어), 영어(OPIc IH), 일본어(회화 중급)',
   processTitle:'기획하는 방식',
@@ -36,9 +36,9 @@ const I18N = {
   fFocus:'ゲーム企画', fFocusV:'戦闘、レベル、システム、シナリオ', fSecond:'ソフトウェア開発', fSecondV:'JavaScript、Python、FastAPI、AWS',
   fEdu:'学歴', fEduV:'韓国航空大学 ソフトウェア学科（2027年2月 卒業見込み）', fAward:'最近の受賞', fAwardV:'IAAI キャップストーンデザインコンテスト 銀賞（2026）', workTitle:'ゲーム企画の作品', workSub:'戦闘やレベルからストーリーまで、企画を率いた3本のゲームです。', readCase:'詳しく見る', devTitle:'ソフトウェア開発', devSub:'Webサービス、クラウドへのデプロイ、生成アートに、チームや個人で取り組みました。',
   aboutTitle:'プロフィール',
-  aboutLead:'映画から場面の読み方を学び、ゲーム制作を通して選択と流れを考えるようになりました。',
+  aboutLead:'映画から場面の読み方を学びました。ゲーム制作では、選択と流れを考えるようになりました。',
   aboutText:'思いついたアイデアはすぐにメモし、Notionで整理します。そのうえで、プレイヤーが実際に遊べる設計にまとめます。',
-  aboutText2:'チーム制作ではストーリー、レベル、戦闘の企画を統括し、メンバーの意見が分かれたときの調整も担いました。',
+  aboutText2:'チーム制作ではストーリー、レベル、戦闘の企画を統括しました。メンバーの意見が分かれたときの調整も担いました。',
   bgDesign:'ゲーム企画', bgDesignV:'戦闘・システム企画、レベルデザイン、シナリオ、企画書（GDD）', bgTools:'データとツール', bgDev:'開発',
   bgEdu:'学歴', bgEduV:'韓国航空大学 ソフトウェア学科（2021年3月入学、2027年2月卒業見込み）', bgService:'兵役', bgServiceV:'韓国陸軍 兵長（2023年5月〜2024年11月）', bgLang:'語学', bgLangV:'韓国語（母語）、英語（OPIc IH）、日本語（日常会話レベル）',
   processTitle:'企画の進め方',
@@ -85,7 +85,7 @@ const Lang = {
   this.current = lang;
   document.documentElement.lang = lang;
   const dict = I18N[lang] || {};
-  document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t; el.textContent = lang !== 'en' && dict[k] ? dict[k] : (this.base.get(el)?.t ?? el.textContent); });
+  document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t; const v = lang !== 'en' && dict[k] ? dict[k] : (this.base.get(el)?.t ?? el.textContent); if (el.classList.contains('by-sent')) el.innerHTML = sentHTML(v); else el.textContent = v; });
   document.querySelectorAll('[data-t-alt]').forEach(el => { const k = el.dataset.tAlt; el.setAttribute('alt', lang !== 'en' && dict[k] ? dict[k] : this.base.get(el)?.alt); });
   document.querySelectorAll('[data-t-aria]').forEach(el => { const k = el.dataset.tAria; el.setAttribute('aria-label', lang !== 'en' && dict[k] ? dict[k] : this.base.get(el)?.aria); });
   if (document.body.dataset.page === 'home') document.title = lang === 'en' ? this.baseTitle : dict.titleHome;
@@ -103,3 +103,10 @@ const period = p => { const s = local(p.period); return Lang.current === 'ko' ? 
 const roleOf = p => { const parts = local(p.subtitle).split(' / '); return parts[parts.length - 1]; };
 const genreOf = p => local(p.subtitle).split(' / ')[0];
 const coverOf = p => (typeof PROJECT_IMAGES !== 'undefined' && PROJECT_IMAGES[p.id]?.src) || '';
+/* One sentence per line for running text (not for short descriptions). Splits after . ! ? followed by a
+   space (but not after an abbreviation such as "B.S.") and after 。！？; numbers like 22.65 never split. */
+const sentences = text => String(text ?? '')
+ .replace(/([.!?])\s+(?=\S)/g, (m, p, off, str) => (/[A-Z]/.test(str[off - 1]) && !/[a-z]/.test(str[off - 2] || '')) ? m : p + '\n')
+ .replace(/([。！？])(?=\S)/g, '$1\n')
+ .split('\n').map(s => s.trim()).filter(Boolean);
+const sentHTML = text => sentences(text).map(s => `<span class="sent">${esc(s)}</span>`).join('');
