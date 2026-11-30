@@ -1,0 +1,94 @@
+/* Page CSS: only what the taste-skill kit lacks (inside visuals, the language switch, the project page).
+   Every hover answers the pointer: links draw underlines (motion.css), tiles zoom their picture, cards lift,
+   rows tint, frames zoom, buttons step. */
+
+/* language faces: Hangul falls through to Pretendard, Japanese to Noto Sans JP */
+html[lang="ja"] { --font-text: "Schibsted Grotesk", "Noto Sans JP", system-ui, sans-serif; --font-display: var(--font-text); }
+html[lang="ko"] body, html[lang="ko"] h1, html[lang="ko"] h2, html[lang="ko"] h3 { word-break: keep-all; }
+html[lang="ja"] body { line-break: strict; overflow-wrap: anywhere; }
+
+/* skip link: first child of the bar, hidden until focused */
+.skip-link { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link:focus { position: fixed; top: 8px; left: 8px; width: auto; height: auto; clip-path: none; padding: 8px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); z-index: 100; }
+
+/* language switch: three small toggles before the main button */
+.lang { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
+.lang button { appearance: none; border: 0; background: transparent; color: var(--muted); font: 500 13px/1 var(--font-text); min-width: 36px; height: 32px; border-radius: 999px; cursor: pointer; transition: background-color 160ms var(--ease, ease), color 160ms var(--ease, ease); }
+.lang button:hover { background: var(--surface); color: var(--ink); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* photo hero: the box reaches into the gutter by its own padding, so the h1 starts on the container's left line */
+@media (min-width: 1024px) { .hero--photo[data-calm="left"]:not([data-box="none"]) .hero__text { margin-left: calc(-1 * var(--s-7)); } }
+
+/* card text is read: the ink, not the grey */
+.step > p { color: var(--ink); }
+
+/* about: one screen of the game beside the copy */
+.about-frame { aspect-ratio: 16 / 9; }
+.about-frame .frame__img { object-position: left top; }
+
+/* awards: dated rows sit tighter so eight fit one screen */
+.rows--dated > li { padding-block: var(--s-3); }
+
+/* linked rows: the whole row is the target and tints under the pointer */
+.rows--links > li { position: relative; transition: background-color 180ms var(--ease, ease); border-radius: var(--r-sm); }
+.rows--links > li > a.rows__name::after { content: ""; position: absolute; inset: 0; }
+.rows--links > li:hover { background: color-mix(in oklab, var(--ink) 5%, transparent); }
+.rows--links > li:hover .rows__name { text-decoration: underline; text-underline-offset: 4px; }
+.rows--links > li > a.rows__name { color: inherit; }
+.rows--spec > li, .rows--dated > li { transition: background-color 180ms var(--ease, ease); }
+.rows--spec > li:hover, .rows--dated > li:hover { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+
+/* the software screen and the certificate: photographs in frames that zoom on hover */
+.soft-frame { aspect-ratio: 16 / 10; }
+.soft-frame .frame__img { object-fit: cover; object-position: left top; }
+.award-frame { height: min(640px, 70svh); background: var(--surface); }
+.award-frame .frame__img { object-fit: contain; padding: var(--s-5); }
+
+/* steps: the photograph fills the panel */
+.step__media { display: block; padding: 0; overflow: clip; --p-h: clamp(220px, 18vw, 300px); background: #0d0d0d; }
+.step__media .frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.step:hover .step-num { background: var(--action); color: var(--action-ink, #fff); }
+.step-num { transition: background-color 180ms var(--ease, ease), color 180ms var(--ease, ease); }
+
+/* tiles: a 16:10 picture so the three game tiles line up */
+#gameTiles .tile { --tile-ratio: 16 / 10; }
+#gameTiles .tile__media { background: #0d0d0d; }
+.tile .tile__head h3 { transition: color 160ms var(--ease, ease); }
+.tile:hover .tile__head h3 { text-decoration: underline; text-underline-offset: 4px; }
+
+/* the nav's project menu: the grey line under each name */
+.menu-col a span { display: block; color: var(--muted); font-size: 14px; }
+
+/* ---------- project page ---------- */
+.project-page { padding-top: calc(var(--nav) + var(--s-8)); }
+.p-head { padding-bottom: var(--s-9); }
+.p-crumb { margin-bottom: var(--s-7); }
+.p-head h1 { font: var(--display-weight) var(--t-h1)/1.04 var(--font-display); letter-spacing: var(--display-tracking-xl); }
+.p-genre { font-size: var(--t-small); }
+.p-facts { display: grid; gap: var(--s-5); margin: 0; padding-top: var(--s-3); }
+.p-facts div { border-top: 1px solid var(--line); padding-top: var(--s-3); }
+.p-facts dt { color: var(--muted); font-size: 13px; font-weight: 500; }
+.p-facts dd { margin: var(--s-1) 0 0; }
+.p-cover { margin-top: var(--s-9); aspect-ratio: 16 / 9; }
+.p-body { padding-bottom: var(--s-10); }
+.p-block { padding-block: var(--s-8); border-top: 1px solid var(--line); }
+.p-block > h2, .p-block > .span-4 { font: var(--display-weight) var(--t-h3, 28px)/1.2 var(--font-display); letter-spacing: var(--display-tracking); margin-bottom: var(--s-6); }
+.p-tasks > li > p { max-width: 64ch; }
+.p-tasks > li { transition: background-color 180ms var(--ease, ease); }
+.p-tasks > li:hover { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.p-cards .card h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin-bottom: var(--s-3); }
+.p-gallery .frame { aspect-ratio: 16 / 9; background: #0d0d0d; }
+.p-gallery .frame__img { object-fit: cover; object-position: center top; }
+.p-video { aspect-ratio: 16 / 9; background: #000; }
+.p-video video { width: 100%; height: 100%; display: block; }
+.p-tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; }
+.p-tags li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; transition: background-color 160ms var(--ease, ease), border-color 160ms var(--ease, ease); }
+.p-tags li:hover { background: var(--surface); border-color: var(--line-strong, var(--ink)); }
+.p-foot { padding-block: var(--s-6); border-top: 1px solid var(--line); }
+.p-foot .footer__legal { display: flex; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
+.p-foot__links { display: inline-flex; gap: var(--s-5); }
+.p-foot__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1023px) { .p-facts { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .p-facts { grid-template-columns: 1fr; } .p-gallery .frame { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

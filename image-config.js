@@ -1,12 +1,9 @@
-/* PROJECT IMAGE EDITOR
- * Put your own photographs/game stills in assets/projects/ with these exact names.
- * You can edit the path and focal point without touching the app code.
- * Accepts .jpg, .png, .webp. If a file is absent, a designed typography cover appears.
- */
+/* Project cover images. Put the file in assets/projects/ and change the path here; `position` moves the crop. */
 const PROJECT_IMAGES = {
-  silver:  { src: 'assets/projects/silverbullet.png', position: 'center center' },
+  frf:     { src: 'assets/projects/frf/cover.jpg', position: 'center center' },
+  silver:  { src: 'assets/projects/silverbullet/key-art.jpg', tile: 'assets/projects/silverbullet/grenade.jpg', position: 'center center' },
   unbound: { src: 'assets/projects/titanomachia.jpg', position: 'center 48%' },
-  fantasy: { src: 'https://raw.githubusercontent.com/wisetg/FantasyDraft/main/docs/assets/screenshot-home.png', position: 'center top' },
-  ai:      { src: 'assets/projects/open-ended-art.jpg', position: 'center center' },
-  cloud:   { src: 'assets/projects/paved-clouds.jpg', position: 'center top' }
+  ai:      { src: '', position: 'center center' },
+  cloud:   { src: 'assets/projects/paved-clouds.jpg', position: 'center top' },
+  fantasy: { src: 'https://raw.githubusercontent.com/wisetg/FantasyDraft/main/docs/assets/screenshot-home.png', position: 'center top' }
 };
