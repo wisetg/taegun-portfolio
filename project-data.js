@@ -128,17 +128,17 @@ const PROJECTS = [
       {
         "src": "assets/projects/frf/analysis.jpg",
         "alt": {
-          "ko": "상대 분석 리포트와 주간 게임 플랜",
-          "en": "Opponent analysis report with the weekly game plan",
-          "ja": "対戦相手の分析レポートと週間ゲームプラン"
+          "ko": "경기 분석: 쿼터별 득점, 승리 확률 그래프, 경기 MVP, 득점 요약",
+          "en": "Game analysis: scoring by quarter, win probability, player of the game and scoring summary",
+          "ja": "試合分析：クォーター別得点、勝利確率、試合MVP、得点サマリー"
         }
       },
       {
         "src": "assets/projects/frf/office.jpg",
         "alt": {
-          "ko": "구단 운영 화면: 캡 여유, 구단 목표, 팬 여론",
-          "en": "Front office: cap space, club goals and fan sentiment",
-          "ja": "球団運営画面：キャップ余裕、球団目標、ファンの声"
+          "ko": "헤드코치실: 다음 경기, 지구 순위, 주목할 선수, 코칭스태프 보고",
+          "en": "Head coach’s office: next game, division standings, players to watch and the staff report",
+          "ja": "ヘッドコーチ室：次の試合、地区順位、注目選手、スタッフ報告"
         }
       },
       {
@@ -160,9 +160,9 @@ const PROJECTS = [
       {
         "src": "assets/projects/frf/player.jpg",
         "alt": {
-          "ko": "선수단 카드 화면",
-          "en": "Roster cards",
-          "ja": "ロスターのカード画面"
+          "ko": "선수 프로필: 주전 쿼터백의 능력치",
+          "en": "Player profile: the starting quarterback’s attributes",
+          "ja": "選手プロフィール：先発クォーターバックの能力値"
         }
       }
     ]
@@ -288,7 +288,7 @@ const PROJECTS = [
     },
     "gallery": [
       {
-        "src": "assets/projects/silverbullet/map-sketch.jpg",
+        "src": "assets/projects/silverbullet/map-plan.jpg",
         "alt": {
           "ko": "튜토리얼 맵의 높낮이와 동선을 그린 구상도",
           "en": "Tutorial map plan: the route and its changes in height",

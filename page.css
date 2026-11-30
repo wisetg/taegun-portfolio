@@ -18,7 +18,11 @@ html[lang="ja"] body { line-break: strict; overflow-wrap: anywhere; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 
 /* photo hero: the box reaches into the gutter by its own padding, so the h1 starts on the container's left line */
-@media (min-width: 1024px) { .hero--photo[data-calm="left"]:not([data-box="none"]) .hero__text { margin-left: calc(-1 * var(--s-7)); } }
+/* the box's left padding is drawn as a shadow in the box's own colour, so the box stays inside the
+   container lines while the h1 starts on the left line */
+@media (min-width: 1024px) {
+  .hero--photo[data-calm="left"]:not([data-box="none"]) .hero__text { padding-left: 0; border-radius: 0 var(--r-lg) var(--r-lg) 0; box-shadow: calc(-1 * var(--s-7)) 0 0 0 var(--p-bg); }
+}
 
 /* card text is read: the ink, not the grey */
 .step > p { color: var(--ink); }
@@ -40,10 +44,26 @@ html[lang="ja"] body { line-break: strict; overflow-wrap: anywhere; }
 .rows--spec > li:hover, .rows--dated > li:hover { background: color-mix(in oklab, var(--ink) 4%, transparent); }
 
 /* the software screen and the certificate: photographs in frames that zoom on hover */
-.soft-frame { aspect-ratio: 16 / 10; }
+.soft-frame { aspect-ratio: 1 / 1; }
+@media (max-width: 639px) { .soft-frame { aspect-ratio: 16 / 10; } }
 .soft-frame .frame__img { object-fit: cover; object-position: left top; }
-.award-frame { height: min(640px, 70svh); background: var(--surface); }
-.award-frame .frame__img { object-fit: contain; padding: var(--s-5); }
+.award-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); align-content: start; }
+.award-tile .tile__media { aspect-ratio: 1025 / 1478; background: var(--surface); }
+.award-tile .tile__media > img { object-fit: cover; }
+
+/* phone: game tiles turn sideways (picture left, words right) so three fit one screen */
+@media (max-width: 639px) {
+  .grid#gameTiles > .tile { grid-column: 1 / -1; }
+  #gameTiles .tile { grid-template-columns: 40% 1fr; column-gap: var(--s-4); row-gap: var(--s-1); align-items: start; }
+  #gameTiles .tile__media { grid-column: 1; grid-row: 1 / span 3; aspect-ratio: 4 / 3; }
+  #gameTiles .tile > :not(.tile__media) { grid-column: 2; }
+  #gameTiles .tile > p:not(.tile__facts) { font-size: 15px; }
+  #gameTiles .tile__facts { margin-top: 0; }
+  .about-frame { aspect-ratio: 1 / 1; }
+  .step .step__media { --p-h: 285px; }
+  .grid#gameTiles { row-gap: var(--s-4); }
+  #gameTiles .tile__facts { display: none; }
+}
 
 /* steps: the photograph fills the panel */
 .step__media { display: block; padding: 0; overflow: clip; --p-h: clamp(220px, 18vw, 300px); background: #0d0d0d; }
