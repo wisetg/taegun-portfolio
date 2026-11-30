@@ -1,25 +1,27 @@
-/* project.html?id=<project id>: one page per project, rendered from project-data.js. */
-const ORDER = ['frf', 'silver', 'unbound', 'ai', 'cloud', 'fantasy'];
+/* project.html?id=<project id>: one case-study page per project, rendered from project-data.js.
+   Pictures open in the popup (lightbox.js), never a new tab. */
+const ORDER = ['frf', 'silver', 'unbound', 'fantasy', 'cloud', 'ai'];
+const GAME_SET = new Set(['frf', 'silver', 'unbound']);
 const LINK_LABEL = { play: 'lPlay', demo: 'lDemo', repo: 'lRepo', source: 'lRepo', paper: 'lPaper' };
-const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 
 function renderProject() {
  const id = new URLSearchParams(location.search).get('id');
  const p = PROJECTS.find(x => x.id === id);
  const head = document.getElementById('pHead'), body = document.getElementById('pBody');
- if (!p) { head.innerHTML = `<h1>${esc(Lang.t('pNotFound'))}</h1><p><a class="link" href="index.html#games">${esc(Lang.t('pAll'))}</a></p>`; body.innerHTML = ''; return; }
+ if (!p) { head.innerHTML = `<h1 class="p-title">${esc(Lang.t('pNotFound'))}</h1><p><a class="link" href="index.html">${esc(Lang.t('pBack'))}</a></p>`; body.innerHTML = ''; return; }
  const c = p.content[Lang.current] || p.content.en;
  document.title = `${p.title}, Taegun Park`;
- const cover = coverOf(p);
- const links = (p.links || []).map((l, i) => `<a class="btn ${i === 0 ? 'btn--secondary' : 'btn--secondary'}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(Lang.t(LINK_LABEL[l.type] || 'lOther'))}</a>`).join('');
+ const img = PROJECT_IMAGES[p.id] || {};
+ const cover = img.src;
+ const links = (p.links || []).map(l => `<a class="btn btn--secondary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(Lang.t(LINK_LABEL[l.type] || 'lOther'))}</a>`).join('');
 
  head.innerHTML = `
-  <p class="p-crumb"><a class="link" href="index.html#${GAME_SET.has(p.id) ? 'games' : 'software'}">${esc(Lang.t('pAll'))}</a></p>
+  <p class="p-crumb"><a class="link" href="index.html#${GAME_SET.has(p.id) ? 'work' : 'dev'}">${esc(Lang.t('pAll'))}</a></p>
   <div class="grid grid--top">
    <div class="span-7 stack-6">
     <p class="muted p-genre">${esc(genreOf(p))}</p>
-    <h1>${esc(p.title)}</h1>
-    <p class="t-lead measure">${esc(c.lead)}</p>
+    <h1 class="p-title">${esc(p.title)}</h1>
+    <p class="t-lead measure p-lead">${esc(c.lead)}</p>
     ${links ? `<div class="btn-row">${links}</div>` : ''}
    </div>
    <dl class="p-facts span-4 start-9">
@@ -28,41 +30,36 @@ function renderProject() {
     <div><dt>${esc(Lang.t('pStatus'))}</dt><dd>${esc(local(p.status))}</dd></div>
    </dl>
   </div>
-  ${cover ? `<a class="frame frame--photo p-cover" href="${esc(cover)}" target="_blank" rel="noopener"><img class="frame__img" src="${esc(cover)}" alt="${esc(p.title)}" style="object-position:${esc(PROJECT_IMAGES[p.id]?.position || 'center')}"></a>` : ''}`;
+  ${cover ? `<a class="p-cover zoom" href="${esc(cover)}"><img src="${esc(cover)}" alt="${esc(p.title)}" style="object-position:${esc(img.position || 'center')}"></a>` : ''}`;
 
  const gallery = p.gallery || [];
  const video = p.video;
  const next = PROJECTS.find(x => x.id === ORDER[(ORDER.indexOf(p.id) + 1) % ORDER.length]);
- const nextImg = PROJECT_IMAGES[next.id]?.tile || coverOf(next);
+ const nextImg = PROJECT_IMAGES[next.id]?.card || PROJECT_IMAGES[next.id]?.src;
+ const nc = next.content[Lang.current] || next.content.en;
 
  body.innerHTML = `
-  <div class="grid grid--top p-block">
-   <h2 class="span-4">${esc(Lang.t('pTasks'))}</h2>
-   <div class="span-8 stack-6">
-    <p class="measure">${esc(c.role)}</p>
-    <ul class="rows p-tasks">${c.tasks.map(t => `<li><p>${esc(t)}</p></li>`).join('')}</ul>
-   </div>
-  </div>
-  <div class="p-block">
-   <h2>${esc(Lang.t('pDecisions'))}</h2>
+  <section class="p-block">
+   <h2 class="p-block__title">${esc(Lang.t('pTasks'))}</h2>
+   <p class="p-role">${esc(c.role)}</p>
+   <ol class="p-tasks">${c.tasks.map(t => `<li><p>${esc(t)}</p></li>`).join('')}</ol>
+  </section>
+  <section class="p-block">
+   <h2 class="p-block__title">${esc(Lang.t('pDecisions'))}</h2>
    <div class="grid p-cards">${c.insights.map(([h, t]) => `<article class="card span-4"><h3>${esc(h)}</h3><p>${esc(t)}</p></article>`).join('')}</div>
-  </div>
-  ${video ? `<div class="p-block"><h2>${esc(Lang.t('pClip'))}</h2><div class="frame frame--photo p-video m-zoom"><video controls muted playsinline preload="none" poster="${esc(video.poster)}" aria-label="${esc(local(video.alt))}"><source src="${esc(video.src)}" type="video/mp4"></video></div></div>` : ''}
-  ${gallery.length ? `<div class="p-block"><h2>${esc(Lang.t('pScreens'))}</h2><div class="grid p-gallery">${gallery.map(g => `<a class="frame frame--photo span-6" href="${esc(g.src)}" target="_blank" rel="noopener"><img class="frame__img" src="${esc(g.src)}" alt="${esc(local(g.alt))}" loading="lazy"></a>`).join('')}</div></div>` : ''}
-  <div class="grid grid--top p-block">
-   <h2 class="span-4">${esc(Lang.t('pStack'))}</h2>
-   <ul class="p-tags span-8">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-  </div>
-  <div class="p-block">
-   <h2>${esc(Lang.t('pNext'))}</h2>
-   <div class="grid">
-    <a class="tile span-6 p-next" href="project.html?id=${esc(next.id)}">
-     ${nextImg ? `<div class="tile__media"><img src="${esc(nextImg)}" alt="${esc(next.title)}" loading="lazy"></div>` : ''}
-     <div class="tile__head"><h3>${esc(next.title)}</h3><span class="tile__price">${esc((next.start || '').slice(0, 4))}</span></div>
-     <p>${esc((next.content[Lang.current] || next.content.en).short)}</p>
-    </a>
-   </div>
-  </div>`;
+  </section>
+  ${video ? `<section class="p-block"><h2 class="p-block__title">${esc(Lang.t('pClip'))}</h2><div class="p-video"><video controls muted playsinline preload="none" poster="${esc(video.poster)}" aria-label="${esc(local(video.alt))}"><source src="${esc(video.src)}" type="video/mp4"></video></div></section>` : ''}
+  ${gallery.length ? `<section class="p-block"><h2 class="p-block__title">${esc(Lang.t('pScreens'))}</h2><div class="p-gallery">${gallery.map(g => `<a class="zoom" href="${esc(g.src)}"><img src="${esc(g.src)}" alt="${esc(local(g.alt))}" loading="lazy"></a>`).join('')}</div></section>` : ''}
+  <section class="p-block">
+   <h2 class="p-block__title">${esc(Lang.t('pStack'))}</h2>
+   <ul class="p-tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+  </section>
+  <section class="p-block">
+   <h2 class="p-block__title">${esc(Lang.t('pNext'))}</h2>
+   <a class="p-next" href="project.html?id=${esc(next.id)}">
+    ${nextImg ? `<span class="p-next__media"><img src="${esc(nextImg)}" alt="" loading="lazy"></span>` : '<span></span>'}
+    <span><span class="muted p-genre">${esc(genreOf(next))}</span><span class="p-next__title" style="display:block">${esc(next.title)}</span><span>${esc(nc.short)}</span></span>
+   </a>
+  </section>`;
 }
-const GAME_SET = new Set(['frf', 'silver', 'unbound']);
 document.addEventListener('DOMContentLoaded', () => Lang.init(renderProject));

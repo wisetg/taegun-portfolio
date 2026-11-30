@@ -1,4 +1,4 @@
-# Taegun Park — Portfolio v11
+# Taegun Park — Portfolio v12
 
 Static site (HTML / CSS / JS, no build step) published with GitHub Pages. English is the default; Korean and Japanese are on the language switch (`?lang=ko`, `?lang=ja` also work).
 
@@ -6,19 +6,20 @@ Static site (HTML / CSS / JS, no build step) published with GitHub Pages. Englis
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: hero, game projects, software and research, process, background, awards, contact |
+| `index.html` | Home: intro, game design work (main track), software development (second track), about and process, awards, contact |
 | `project.html?id=<id>` | One page per project (`frf`, `silver`, `unbound`, `ai`, `cloud`, `fantasy`) |
 | `project-data.js` | All project text in EN / KO / JA, galleries, the SilverBullet clip |
 | `image-config.js` | Cover image and crop for each project |
 | `i18n.js` | Korean and Japanese text for the page; English lives in the HTML |
-| `home.js`, `project.js` | Render the project tiles, rows, menu and project pages |
+| `home.js`, `project.js` | Render the game cases, the software list and the project pages |
+| `lightbox.js` | Image popup: certificates, covers and screenshots open over the page instead of a new tab |
 | `page.css` | Page-specific styles on top of the kit |
-| `assets/system.css`, `assets/system.js`, `assets/motion/`, `assets/layout/`, `assets/ui/` | The design-taste-frontend (taste-skill) kit: grid, type, buttons, nav, hover motion |
+| `assets/system.css`, `assets/system.js`, `assets/motion/`, `assets/ui/` | The design-taste-frontend (taste-skill) kit: grid, type, buttons, nav, hover motion |
 | `.nojekyll` | Tells GitHub Pages not to run Jekyll, so every asset is served as is |
 
 ## Design
 
-Built with the design-taste-frontend skill: kind *service*; dealt hero `photo`, nav `nav-mega`, close `close-photo`, footer `footer-columns`, rhythm `surface-pairs`, buttons `arrow`, mark `dots`; palette *teal on paper*; type Schibsted Grotesk (Pretendard for Korean, Noto Sans JP for Japanese). Each section is one screen tall. Links, buttons, tiles, cards, rows, frames, tags and the language switch all respond to hover.
+Built on the design-taste-frontend kit (palette *teal on paper*, Schibsted Grotesk for English, Pretendard for Korean, Noto Sans JP for Japanese) and laid out as a portfolio: game design first, software second, few pictures. Sections grow with their content, so nothing overlaps on short screens. Links, buttons, cards, rows, pictures, tags and the language switch all respond to hover. The pages carry `translate="no"` so browsers do not machine-translate the Korean and Japanese versions.
 
 Copy rules: Korean follows fluent-korean (sentences end on a predicate, no em dash), Japanese follows natural-japanese and humanize-ja (one claim per sentence, です・ます throughout).
 

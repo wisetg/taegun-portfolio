@@ -1,62 +1,50 @@
 <!doctype html>
-<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<html lang="en" translate="no" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
 <title>Taegun Park, game designer: combat, levels and systems</title>
-<meta name="description" content="Portfolio of Taegun Park, a game designer in Seoul who designs combat, levels and game systems and builds them to test.">
+<meta name="description" content="Portfolio of Taegun Park, a game designer in Seoul who designs combat, levels and game systems, and also develops software.">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 <meta name="theme-color" content="#f7f9f8">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/system.css?v=11">
-<link rel="stylesheet" href="assets/ui/cards.css?v=11">
-<link rel="stylesheet" href="assets/motion/motion.css?v=11">
-<link rel="stylesheet" href="assets/layout/layout.css?v=11">
+<link rel="stylesheet" href="assets/system.css?v=12">
+<link rel="stylesheet" href="assets/ui/cards.css?v=12">
+<link rel="stylesheet" href="assets/motion/motion.css?v=12">
 <style>
 :root {
   --p-bg: #f7f9f8; --p-surface: #ebf0ee; --p-ink: #06525c; --p-muted: #2f737d;
   --p-accent: #06525c; --p-accent-ink: #f7f9f8; --p-action: #06525c; --p-action-ink: #f7f9f8;
   --p-inv-bg: #06525c; --p-inv-surface: #205d66; --p-inv-ink: #f7f9f8; --p-inv-muted: #c1d0d2;
   --p-inv-accent: #f7f9f8; --p-inv-accent-ink: #06525c; --p-inv-action: #f7f9f8; --p-inv-action-ink: #06525c;
-  --font-display: "Schibsted Grotesk", "Pretendard Variable", Pretendard, system-ui, sans-serif;
-  --font-text: "Schibsted Grotesk", "Pretendard Variable", Pretendard, system-ui, sans-serif;
   --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.042em;
-  --ly-scale: 0.98;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
 }
 </style>
-<link rel="stylesheet" href="page.css?v=11">
-<script defer src="project-data.js?v=11"></script>
-<script defer src="image-config.js?v=11"></script>
-<script defer src="i18n.js?v=11"></script>
-<script defer src="home.js?v=11"></script>
+<link rel="stylesheet" href="page.css?v=12">
+<script defer src="project-data.js?v=12"></script>
+<script defer src="image-config.js?v=12"></script>
+<script defer src="i18n.js?v=12"></script>
+<script defer src="lightbox.js?v=12"></script>
+<script defer src="home.js?v=12"></script>
 </head>
 <body data-page="home">
-<!-- type: service (a game designer hired by studios); site-kind other
-     deal: hero photo, nav nav-mega, close close-photo, footer footer-columns, rhythm surface-pairs,
-     buttons arrow, mark dots; palette teal-on-paper; type schibsted; radius soft; grounds none
-     plan: hero (1) / games: three project tiles (1) / software: rows beside one screen (1, surface) /
-     process: three steps with a picture each (1, surface) / about: background rows, no picture (1) /
-     awards: rows beside the certificate (1) / footer.closing: close-photo + columns (1) -->
-
+<!-- Portfolio, game design first, software second. Built on the design-taste-frontend kit (system.css,
+     motion, cards); sections flow to their content height so nothing overlaps on short screens. -->
 <header class="nav">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#games" data-t="skip">Skip to projects</a>
+    <a class="skip-link" href="#work" data-t="skip">Skip to work</a>
     <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Taegun Park</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#games"><span data-t="navProjects">Projects</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid" id="megaMenu"></div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#process" data-t="navProcess">Process</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work" data-t="navWork">Game design</a></div>
+      <div class="nav__item"><a class="nav__link" href="#dev" data-t="navDev">Software</a></div>
       <div class="nav__item"><a class="nav__link" href="#about" data-t="navAbout">About</a></div>
       <div class="nav__item"><a class="nav__link" href="#awards" data-t="navAwards">Awards</a></div>
     </nav>
@@ -74,87 +62,67 @@
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero--photo" data-calm="left" aria-labelledby="hero-h">
-    <img class="hero__bg" src="assets/projects/silverbullet/key-art.jpg" alt="Key art for Project SilverBullet: a pistol with a gold cross on a dark wooden table" data-t-alt="heroAlt" style="--ly-pos: 58% 50%; --ly-pos-phone: 55% 50%" fetchpriority="high">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text">
-        <h1 id="hero-h" data-t="heroTitle">Taegun Park, game designer</h1>
-        <p class="hero__lead" data-t="heroLead">I design combat, levels and game systems, then build them to test. Titanomachia, my team’s Metroidvania, won the 2025 KAU Tetris Gamethon Grand Prize.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="mailto:ptg0418@gmail.com"><span data-t="ctaMail">Email me</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#games" data-t="ctaProjects">See projects</a>
-        </div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section" id="games" aria-labelledby="games-h">
+<main id="top" class="folio">
+  <!-- intro: the name and the two tracks, set in type; no picture -->
+  <section class="intro" aria-labelledby="intro-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="games-h"><span data-t="gamesTitle">Game design projects.</span> <span class="muted" data-t="gamesSub">Three games where I led the design.</span></h2>
-      </div>
-      <div class="grid" id="gameTiles"></div>
-    </div>
-  </section>
-
-  <section class="section ground-surface" id="software" aria-labelledby="software-h">
-    <div class="wrap">
-      <div class="grid grid--top fill">
-        <div class="span-6 stack-6">
-          <div class="section-head">
-            <h2 id="software-h" data-t="softTitle">Software and research projects</h2>
-            <p data-t="softSub">Team and solo work in web services, cloud deployment and generative art.</p>
+      <p class="intro__role" data-t="introRole">Game designer, Seoul</p>
+      <h1 id="intro-h" class="intro__name" data-t="introName">Taegun Park</h1>
+      <div class="intro__grid">
+        <div class="intro__copy">
+          <p class="intro__lead" data-t="introLead">I design combat, levels and game systems, then build them myself to test them.</p>
+          <p class="intro__sub" data-t="introSub">I also develop software: web services, data tools and cloud backends.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#work"><span data-t="ctaWork">See game design work</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="mailto:ptg0418@gmail.com" data-t="ctaMail">Email me</a>
           </div>
-          <ul class="rows rows--links" id="softRows"></ul>
         </div>
-        <a class="frame frame--photo span-6 start-7 soft-frame" href="project.html?id=fantasy" aria-label="FantasyDraft">
-          <img class="frame__img" src="https://raw.githubusercontent.com/wisetg/FantasyDraft/main/docs/assets/screenshot-home.png" alt="FantasyDraft home screen: league-aware NFL player analysis" data-t-alt="softAlt" loading="lazy">
-        </a>
+        <dl class="intro__facts">
+          <div><dt data-t="fFocus">Main track</dt><dd data-t="fFocusV">Game design: combat, levels, systems, scenario</dd></div>
+          <div><dt data-t="fSecond">Second track</dt><dd data-t="fSecondV">Software development: JavaScript, Python, FastAPI, AWS</dd></div>
+          <div><dt data-t="fEdu">Education</dt><dd data-t="fEduV">Korea Aerospace University, B.S. in Software (February 2027)</dd></div>
+          <div><dt data-t="fAward">Recent award</dt><dd data-t="fAwardV">Silver Prize, IAAI Capstone Design Contest (2026)</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="section ground-surface" id="process" aria-labelledby="process-h" style="--hm: 2">
+  <!-- main track: three games, one featured -->
+  <section class="block" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="process-h" data-t="processTitle">How I design, in 3 steps</h2>
-      </div>
-      <div class="grid">
-        <article class="card card--row span-4 step">
-          <span class="step-num">1</span>
-          <h3 data-t="step1Title">Plan the space on paper</h3>
-          <p data-t="step1Text">Ideas go into notes and Notion first, then into a route: where the player climbs, drops and fights.</p>
-          <a class="panel step__media" href="project.html?id=silver"><img class="frame__img" src="assets/projects/silverbullet/map-sketch.jpg" srcset="assets/projects/silverbullet/map-sketch-800.jpg 800w, assets/projects/silverbullet/map-sketch.jpg 1600w" sizes="(max-width: 639px) 200vw, 33vw" alt="SilverBullet tutorial map plan: the route and its changes in height" data-t-alt="step1Alt" decoding="async"></a>
-        </article>
-        <article class="card card--row span-4 step">
-          <span class="step-num">2</span>
-          <h3 data-t="step2Title">Build the mechanic to feel it</h3>
-          <p data-t="step2Text">SilverBullet’s dodge-and-counter was built early, so the fix for too-easy gunfights could be tested in hand.</p>
-          <a class="panel step__media" href="project.html?id=silver"><img class="frame__img" src="assets/projects/silverbullet/dodge-counter.jpg" srcset="assets/projects/silverbullet/dodge-counter-800.jpg 800w, assets/projects/silverbullet/dodge-counter.jpg 1600w" sizes="(max-width: 639px) 200vw, 33vw" alt="SilverBullet: dodging a bullet in mid-air and firing back at a turret" data-t-alt="step2Alt" decoding="async"></a>
-        </article>
-        <article class="card card--row span-4 step">
-          <span class="step-num">3</span>
-          <h3 data-t="step3Title">Check the numbers</h3>
-          <p data-t="step3Text">Film Room Football’s engine was tuned until 272 test games scored 22.65–22.94 points a team against a real 22.5.</p>
-          <a class="panel step__media" href="project.html?id=frf"><img class="frame__img" src="assets/projects/frf/analysis.jpg" srcset="assets/projects/frf/analysis-800.jpg 800w, assets/projects/frf/analysis.jpg 1600w" sizes="(max-width: 639px) 200vw, 33vw" alt="Film Room Football 26: post-game analysis with scoring by quarter and the win probability chart" data-t-alt="step3Alt" decoding="async"></a>
-        </article>
-      </div>
+      <header class="block__head">
+        <p class="block__index" data-t="workIndex">Main track</p>
+        <h2 id="work-h" data-t="workTitle">Game design work</h2>
+        <p class="block__intro" data-t="workSub">Three games where I led the design, from combat and levels to story.</p>
+      </header>
+      <div id="workList" class="work"></div>
     </div>
   </section>
 
-  <section class="section" id="about" aria-labelledby="about-h" style="--hm: 2">
+  <!-- second track: software, as a list without pictures -->
+  <section class="block block--alt" id="dev" aria-labelledby="dev-h">
     <div class="wrap">
-      <div class="grid grid--top fill">
-        <div class="span-6 stack-6">
-          <div class="section-head">
-            <h2 id="about-h" data-t="aboutTitle">Skills and education</h2>
-          </div>
-          <p class="t-lead measure" data-t="aboutLead">Film taught me how to read a scene. Making games taught me to think about choices and flow.</p>
-          <p class="measure" data-t="aboutText">I write ideas down as they come and organize them in Notion, then turn them into designs players can try for themselves. On team projects I have led story, level and combat design and worked through disagreements between team members.</p>
-          <a class="frame frame--photo about-frame" href="project.html?id=frf"><img class="frame__img" src="assets/projects/frf/office.jpg" alt="Film Room Football 26: the head coach’s office with the next game, division standings and players to watch" data-t-alt="aboutAlt" decoding="async"></a>
+      <header class="block__head">
+        <p class="block__index" data-t="devIndex">Second track</p>
+        <h2 id="dev-h" data-t="devTitle">Software development</h2>
+        <p class="block__intro" data-t="devSub">Team and solo projects in web services, cloud deployment and generative art.</p>
+      </header>
+      <ul class="index-list" id="devList"></ul>
+    </div>
+  </section>
+
+  <section class="block" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <header class="block__head">
+        <h2 id="about-h" data-t="aboutTitle">About</h2>
+      </header>
+      <div class="about">
+        <div class="about__text">
+          <p class="about__lead" data-t="aboutLead">Film taught me how to read a scene. Making games taught me to think about choices and flow.</p>
+          <p data-t="aboutText">I write ideas down as they come and organize them in Notion. Then I turn them into designs players can try for themselves.</p>
+          <p data-t="aboutText2">On team projects I have led story, level and combat design and worked through disagreements between team members.</p>
         </div>
-        <ul class="rows rows--spec span-6 start-7">
+        <ul class="rows rows--spec about__rows">
           <li><span class="rows__name" data-t="bgDesign">Game design</span><p data-t="bgDesignV">Combat and system design, level design, scenario, design documents (GDD)</p></li>
           <li><span class="rows__name" data-t="bgTools">Data and tools</span><p>Python, SQL, Excel, Unity (C#), Aseprite, Figma</p></li>
           <li><span class="rows__name" data-t="bgDev">Development</span><p>JavaScript, Electron, FastAPI, AWS</p></li>
@@ -163,70 +131,57 @@
           <li><span class="rows__name" data-t="bgLang">Languages</span><p data-t="bgLangV">Korean (native), English (OPIc IH), Japanese (intermediate)</p></li>
         </ul>
       </div>
+      <div class="process">
+        <h3 data-t="processTitle">How I design</h3>
+        <ol class="process__steps">
+          <li><span class="step-num">1</span><div><h4 data-t="step1Title">Plan the space on paper</h4><p data-t="step1Text">Ideas go into notes and Notion first, then into a route: where the player climbs, drops and fights.</p></div></li>
+          <li><span class="step-num">2</span><div><h4 data-t="step2Title">Build the mechanic to feel it</h4><p data-t="step2Text">SilverBullet’s dodge-and-counter was built early, so the fix for too-easy gunfights could be tested in hand.</p></div></li>
+          <li><span class="step-num">3</span><div><h4 data-t="step3Title">Check the numbers</h4><p data-t="step3Text">Film Room Football’s engine was tuned until 272 test games scored 22.65–22.94 points a team against a real 22.5.</p></div></li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="awards" aria-labelledby="awards-h" style="--hm: 2">
+  <section class="block block--alt" id="awards" aria-labelledby="awards-h">
     <div class="wrap">
-      <div class="grid grid--top fill">
-        <div class="span-6 stack-6">
-          <div class="section-head">
-            <h2 id="awards-h" data-t="awardsTitle">Awards and certificates</h2>
-          </div>
-          <ul class="rows rows--dated">
-            <li><span class="rows__name" data-t="aw1">Silver Prize, IAAI Capstone Design Contest (CDC)</span><p data-t="aw1d">Human–AI Shared Dreaming, visualization lead</p><span class="rows__value">2026.11</span></li>
-            <li><span class="rows__name">Game Design: Art and Concepts</span><p data-t="aw4d">CalArts course on Coursera, completed</p><span class="rows__value">2026.11</span></li>
-            <li><span class="rows__name" data-t="aw2">Co-author, IICCC 2026 conference paper</span><p>Design of Open-Ended Biosignal Synchrony Art</p><span class="rows__value">2026.08</span></li>
-            <li><span class="rows__name" data-t="aw3">Grand Prize, 4th KAU Tetris Gamethon</span><p data-t="aw3d">Titanomachia, six-person team, lead designer</p><span class="rows__value">2025.12</span></li>
-            <li><span class="rows__name">OPIc IH</span><p data-t="aw6d">English speaking test</p><span class="rows__value">2024.10</span></li>
-            <li><span class="rows__name" data-t="aw7">COS Pro Level 2 (Python)</span><p>YBM</p><span class="rows__value">2023.02</span></li>
-            <li><span class="rows__name">TOEIC 875</span><span class="rows__value">2022.02</span></li>
-            <li><span class="rows__name">SQLD</span><p data-t="aw5d">SQL Developer certificate</p></li>
-          </ul>
-        </div>
-        <div class="award-pair span-6 start-7">
-          <a class="tile award-tile" href="assets/iaai-award.jpg" target="_blank" rel="noopener" aria-label="Silver Prize certificate, IAAI Capstone Design Contest" data-t-aria="iaaiOpen">
-            <div class="tile__media"><img src="assets/iaai-award.jpg" srcset="assets/iaai-award-480.jpg 480w, assets/iaai-award.jpg 1025w" sizes="(max-width: 639px) 45vw, 22vw" alt="Silver Prize certificate from the IAAI Capstone Design Contest, dated 20 November 2026" data-t-alt="iaaiAlt" decoding="async"></div>
-          </a>
-          <a class="tile award-tile" href="assets/tetris-award.jpg" target="_blank" rel="noopener" aria-label="Grand Prize certificate, 4th KAU Tetris Gamethon" data-t-aria="awardOpen">
-            <div class="tile__media"><img src="assets/tetris-award.jpg" srcset="assets/tetris-award-480.jpg 480w, assets/tetris-award.jpg 1025w" sizes="(max-width: 639px) 45vw, 22vw" alt="Grand Prize certificate from the 4th KAU Tetris Gamethon, dated 2 December 2025" data-t-alt="awardAlt" decoding="async"></div>
-          </a>
-        </div>
-      </div>
+      <header class="block__head">
+        <h2 id="awards-h" data-t="awardsTitle">Awards and certificates</h2>
+        <p class="block__intro" data-t="awardsSub">Select an award to see its certificate.</p>
+      </header>
+      <ul class="rows rows--dated awards">
+        <li><div><span class="rows__name">SQLD</span><span class="row-note" data-t="aw5d">SQL Developer certificate</span></div><span class="rows__value">2026.12</span></li>
+        <li class="is-link"><button type="button" class="row-btn" data-lightbox="assets/iaai-award.jpg" data-lightbox-alt="iaaiAlt"><span class="rows__name" data-t="aw1">Silver Prize, IAAI Capstone Design Contest (CDC)</span><span class="row-note" data-t="aw1d">Human–AI Shared Dreaming, visualization lead</span><span class="row-cta" data-t="viewCert">View certificate</span></button><span class="rows__value">2026.11</span></li>
+        <li><div><span class="rows__name">Game Design: Art and Concepts</span><span class="row-note" data-t="aw4d">CalArts course on Coursera, completed</span></div><span class="rows__value">2026.11</span></li>
+        <li><div><span class="rows__name" data-t="aw2">Co-author, IICCC 2026 conference paper</span><span class="row-note">Design of Open-Ended Biosignal Synchrony Art</span></div><span class="rows__value">2026.08</span></li>
+        <li class="is-link"><button type="button" class="row-btn" data-lightbox="assets/tetris-award.jpg" data-lightbox-alt="awardAlt"><span class="rows__name" data-t="aw3">Grand Prize, 4th KAU Tetris Gamethon</span><span class="row-note" data-t="aw3d">Titanomachia, six-person team, lead designer</span><span class="row-cta" data-t="viewCert">View certificate</span></button><span class="rows__value">2025.12</span></li>
+        <li><div><span class="rows__name">OPIc IH</span><span class="row-note" data-t="aw6d">English speaking test</span></div><span class="rows__value">2024.10</span></li>
+        <li><div><span class="rows__name" data-t="aw7">COS Pro Level 2 (Python)</span><span class="row-note">YBM</span></div><span class="rows__value">2023.02</span></li>
+        <li><div><span class="rows__name">TOEIC 875</span></div><span class="rows__value">2022.02</span></li>
+      </ul>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="footer closing folio-foot" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--photo">
-      <div class="section-head--split">
-        <div><h2 id="close-h" data-t="closeTitle">Talk to me about a game design role</h2><p class="t-lead" data-t="closeLine">Graduating in February 2027. Based in Seoul.</p></div>
-        <a class="btn btn--primary" href="mailto:ptg0418@gmail.com"><span data-t="ctaMail">Email me</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <div class="close__media"><img src="assets/projects/frf/match.jpg" alt="Film Room Football 26 matchday: the 2D field with all 22 players and the coordinator’s play cards" data-t-alt="closeAlt" loading="lazy" style="--pos: 40% 50%"></div>
+    <div class="contact">
+      <h2 id="close-h" data-t="closeTitle">Talk to me about a game design role</h2>
+      <p class="contact__line" data-t="closeLine">Graduating in February 2027. Based in Seoul.</p>
+      <a class="contact__mail" href="mailto:ptg0418@gmail.com">ptg0418@gmail.com</a>
+      <ul class="contact__links">
+        <li><a href="https://github.com/wisetg" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/taegun-park-666827398" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://watchparty-studio.itch.io/filmroom-football-26" target="_blank" rel="noopener noreferrer">itch.io</a></li>
+      </ul>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Taegun Park</a>
-          <p class="footer__lede" data-t="lede">Finding joy in diverse experiences.</p>
-        </div>
-        <div class="span-2 footer__col"><h4 data-t="navProjects">Projects</h4><ul><li><a href="#games" data-t="fGames">Game design</a></li><li><a href="#software" data-t="fSoft">Software and research</a></li></ul></div>
-        <div class="span-2 footer__col"><h4 data-t="navProcess">Process</h4><ul><li><a href="#process" data-t="fSteps">Three steps</a></li></ul></div>
-        <div class="span-2 footer__col"><h4 data-t="navAbout">About</h4><ul><li><a href="#about" data-t="fBg">Background</a></li><li><a href="#awards" data-t="navAwards">Awards</a></li></ul></div>
-        <div class="span-2 footer__col"><h4 data-t="fContact">Contact</h4><ul><li><a href="mailto:ptg0418@gmail.com" data-t="fEmail">Email</a></li><li><a href="https://github.com/wisetg" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/taegun-park-666827398" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Taegun Park</span>
-        <div class="socials"></div>
-      </div>
+    <div class="footer__legal">
+      <span>&copy; 2026 Taegun Park</span>
+      <span data-t="lede">Finding joy in diverse experiences.</span>
     </div>
   </div>
 </footer>
 
-<script type="module" src="assets/system.js?v=11"></script>
-<script type="module" src="assets/motion/motion.js?v=11"></script>
-<script type="module" src="assets/layout/layout.js?v=11"></script>
+<script type="module" src="assets/system.js?v=12"></script>
+<script type="module" src="assets/motion/motion.js?v=12"></script>
 </body>
 </html>
