@@ -286,24 +286,7 @@ const PROJECTS = [
         "ja": "回避反撃：空中で弾を避けて砲台に撃ち返す場面"
       }
     },
-    "gallery": [
-      {
-        "src": "assets/projects/silverbullet/map-plan.jpg",
-        "alt": {
-          "ko": "튜토리얼 맵의 높낮이와 동선을 그린 구상도",
-          "en": "Tutorial map plan: the route and its changes in height",
-          "ja": "チュートリアルマップの高低差と動線の構想図"
-        }
-      },
-      {
-        "src": "assets/projects/silverbullet/map-concept.jpg",
-        "alt": {
-          "ko": "서울 야경 배경 레이어 컨셉",
-          "en": "Background layers of Seoul at night",
-          "ja": "ソウルの夜景の背景レイヤー"
-        }
-      }
-    ]
+    "gallery": []
   },
   {
     "id": "unbound",
